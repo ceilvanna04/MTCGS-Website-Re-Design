@@ -1692,6 +1692,287 @@
                 transition: none
             }
         }
+
+        .org-intro {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin: -12px 0 28px
+        }
+
+        .org-intro p {
+            max-width: 560px;
+            color: var(--mut)
+        }
+
+        .org-total {
+            flex: none;
+            padding: 8px 13px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            background: var(--surf);
+            color: var(--pri);
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .org-chart {
+            position: relative;
+            overflow: hidden;
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            background: color-mix(in srgb, var(--surf) 88%, var(--soft))
+        }
+
+        .org-chart .org-waves {
+            z-index: 0;
+            height: 220px;
+            opacity: .7
+        }
+
+        .org-chart > :not(.org-waves) {
+            position: relative;
+            z-index: 1
+        }
+
+        .org-level-label {
+            margin-bottom: 14px;
+            color: var(--mut);
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        .org-top-leaders {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 340px));
+            justify-content: center;
+            gap: 14px
+        }
+
+        .org-stem {
+            width: 1px;
+            height: 28px;
+            margin: 0 auto;
+            background: color-mix(in srgb, var(--pri) 32%, var(--line))
+        }
+
+        .org-management {
+            width: min(100%, 380px);
+            margin: 0 auto
+        }
+
+        .org-management .org-person {
+            border-color: color-mix(in srgb, var(--pri) 35%, var(--line));
+            box-shadow: 0 12px 28px -20px color-mix(in srgb, var(--pri) 65%, transparent)
+        }
+
+        .org-branches {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 28px 12px;
+            padding-top: 24px
+        }
+
+        .org-branches::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: calc(12.5% - 4.5px);
+            right: calc(12.5% - 4.5px);
+            border-top: 1px solid color-mix(in srgb, var(--pri) 32%, var(--line))
+        }
+
+        .org-branches::after {
+            content: "";
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            height: 28px;
+            border-left: 1px solid color-mix(in srgb, var(--pri) 32%, var(--line))
+        }
+
+        .org-branch {
+            position: relative;
+            min-width: 0;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-top: 2px solid color-mix(in srgb, var(--pri) 50%, var(--line));
+            border-radius: 22px;
+            background: var(--surf)
+        }
+
+        .org-branch::before {
+            content: "";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            height: 24px;
+            border-left: 1px solid color-mix(in srgb, var(--pri) 32%, var(--line))
+        }
+
+        .org-branch-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px
+        }
+
+        .org-branch-heading h3 {
+            font-size: 18px
+        }
+
+        .org-branch-heading p {
+            margin-top: 5px;
+            color: var(--mut);
+            font-size: 12px;
+            line-height: 1.45
+        }
+
+        .org-count {
+            flex: none;
+            padding: 5px 9px;
+            border-radius: 99px;
+            background: var(--soft);
+            color: var(--pri);
+            font-size: 11px;
+            font-weight: 700
+        }
+
+        .org-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px
+        }
+
+        .org-person {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surf)
+        }
+
+        .org-avatar {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            flex: none;
+            border-radius: 13px;
+            background: linear-gradient(145deg, var(--pri), var(--pri2));
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .02em
+        }
+
+        .org-top-leaders .org-avatar {
+            background: linear-gradient(145deg, #7c3aed, #c084fc)
+        }
+
+        .org-management .org-avatar {
+            width: 48px;
+            height: 48px
+        }
+
+        .org-person-copy {
+            min-width: 0
+        }
+
+        .org-person h4 {
+            color: var(--ink);
+            font-size: 14px;
+            line-height: 1.35;
+            font-weight: 700
+        }
+
+        .org-management .org-person h4 {
+            font-size: 16px
+        }
+
+        .org-person p {
+            margin-top: 4px;
+            color: var(--mut);
+            font-size: 11px;
+            line-height: 1.45
+        }
+
+        @media(max-width:1100px) {
+            .org-chart {
+                padding: 22px
+            }
+
+            .org-branches {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px
+            }
+
+            .org-branches::before,
+            .org-branches::after,
+            .org-branch::before {
+                display: none
+            }
+
+            .org-branch {
+                padding: 18px
+            }
+        }
+
+        @media(max-width:600px) {
+            .org-intro {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px
+            }
+
+            .org-chart {
+                padding: 16px;
+                border-radius: 24px
+            }
+
+            .org-top-leaders,
+            .org-branches {
+                grid-template-columns: 1fr
+            }
+
+            .org-branches {
+                gap: 14px;
+                padding-top: 0
+            }
+
+            .org-branches::before,
+            .org-branches::after,
+            .org-branch::before {
+                display: none
+            }
+
+            .org-grid {
+                grid-template-columns: 1fr
+            }
+
+            .org-branch {
+                padding: 16px;
+                border-radius: 18px
+            }
+
+            .org-branch-heading h3 {
+                font-size: 17px
+            }
+
+            .org-total {
+                white-space: nowrap
+            }
+        }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
@@ -2613,15 +2894,240 @@
                 <h2 style="font-size:clamp(40px,7vw,76px)">Leaders &amp; staff.</h2>
                 <p>The people behind Mother Theresa Colegio.</p>
             </div>
-            <div class="bento">
-                <div class="b s6 dark">
-                    <div class="ic">🧩</div>
-                    <h3>Organizational chart</h3>
-                    <p>The original site presents this as a single chart image. Upload it and it will be placed here at
-                        full size.</p>
-                    <p style="margin-top:14px"><a class="arrow" style="color:#fff"
-                            href="https://mtcgs.edu.ph/img/organization.jpg" target="_blank" rel="noopener">Open the
-                            chart →</a></p>
+            <div class="org-intro">
+                <p>Explore the leadership structure and specialist teams supporting MTCGS schools across the country.</p>
+                <span class="org-total">25 people · 4 departments</span>
+            </div>
+            <div class="org-chart" aria-label="Mother Theresa Colegio organizational chart">
+                <div class="waves org-waves" aria-hidden="true"></div>
+                <div class="org-level-label">Executive leadership · 2 leaders</div>
+                <div class="org-top-leaders">
+                    <article class="org-person">
+                        <span class="org-avatar" aria-hidden="true">MO</span>
+                        <div class="org-person-copy">
+                            <h4>Merle S. Ole</h4>
+                            <p>President-CEO</p>
+                        </div>
+                    </article>
+                    <article class="org-person">
+                        <span class="org-avatar" aria-hidden="true">VO</span>
+                        <div class="org-person-copy">
+                            <h4>Vicente A. Ole</h4>
+                            <p>Vice President</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="org-stem" aria-hidden="true"></div>
+                <div class="org-management">
+                    <div class="org-level-label">Management lead</div>
+                    <article class="org-person">
+                        <span class="org-avatar" aria-hidden="true">MY</span>
+                        <div class="org-person-copy">
+                            <h4>Marivic O. Yangco</h4>
+                            <p>Managing Directress</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="org-stem" aria-hidden="true"></div>
+                <div class="org-branches">
+                    <section class="org-branch" aria-labelledby="org-corporate">
+                        <div class="org-branch-heading">
+                            <div>
+                                <h3 id="org-corporate">Corporate operations</h3>
+                                <p>Administration, communications and organization-wide support.</p>
+                            </div>
+                            <span class="org-count">7 people</span>
+                        </div>
+                        <div class="org-grid">
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">MC</span>
+                                <div class="org-person-copy">
+                                    <h4>Maricar O. Castillo</h4>
+                                    <p>Finance &amp; Events Head · School Administrator, Region 4-A</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">MO</span>
+                                <div class="org-person-copy">
+                                    <h4>Mervin S. Ole</h4>
+                                    <p>ICT &amp; Print Media Head</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">JY</span>
+                                <div class="org-person-copy">
+                                    <h4>Jayron M. Yangco</h4>
+                                    <p>Legal Consultant</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">MO</span>
+                                <div class="org-person-copy">
+                                    <h4>Maricris S. Ole</h4>
+                                    <p>Corporate Auditor &amp; Creative Director</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">ES</span>
+                                <div class="org-person-copy">
+                                    <h4>Emmanuel Santiago</h4>
+                                    <p>Human Resource Supervisor · Regional Operations Officer, Region XII</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">JM</span>
+                                <div class="org-person-copy">
+                                    <h4>Jaypee Malapo</h4>
+                                    <p>Events &amp; Student Affairs Officer</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">NB</span>
+                                <div class="org-person-copy">
+                                    <h4>Norman Bueno</h4>
+                                    <p>Scholarship &amp; Grants Officer · Marketing Executive</p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="org-branch" aria-labelledby="org-academic">
+                        <div class="org-branch-heading">
+                            <div>
+                                <h3 id="org-academic">Academic &amp; regional leadership</h3>
+                                <p>School leadership, guidance and regional operations.</p>
+                            </div>
+                            <span class="org-count">7 people</span>
+                        </div>
+                        <div class="org-grid">
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">JL</span>
+                                <div class="org-person-copy">
+                                    <h4>Jay-R H. Leonidas</h4>
+                                    <p>Academic Director · Regional Operations Officer, Region VI</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">MD</span>
+                                <div class="org-person-copy">
+                                    <h4>Mary Jane S. Dela Torre</h4>
+                                    <p>School Principal, MCR</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">AA</span>
+                                <div class="org-person-copy">
+                                    <h4>Alyssa Alviado</h4>
+                                    <p>Librarian</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">MN</span>
+                                <div class="org-person-copy">
+                                    <h4>Mari Neriva</h4>
+                                    <p>Guidance Counselor</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">JH</span>
+                                <div class="org-person-copy">
+                                    <h4>John Michael Hollon</h4>
+                                    <p>Regional Operations Officer, Region III</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">KV</span>
+                                <div class="org-person-copy">
+                                    <h4>Kurt Rencel Villarba</h4>
+                                    <p>Regional School Supervisor, Region V — North Cluster</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">KL</span>
+                                <div class="org-person-copy">
+                                    <h4>Kaycee B. Luzarita</h4>
+                                    <p>Regional School Supervisor, Region V — South Cluster</p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="org-branch" aria-labelledby="org-lis">
+                        <div class="org-branch-heading">
+                            <div>
+                                <h3 id="org-lis">Learning Information Services</h3>
+                                <p>Library and information services across our regions.</p>
+                            </div>
+                            <span class="org-count">5 people</span>
+                        </div>
+                        <div class="org-grid">
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">AC</span>
+                                <div class="org-person-copy">
+                                    <h4>Angel Peach Calagium</h4>
+                                    <p>LIS Head</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">LP</span>
+                                <div class="org-person-copy">
+                                    <h4>Luisa Perdigon</h4>
+                                    <p>LIS Officer · North Luzon</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">PS</span>
+                                <div class="org-person-copy">
+                                    <h4>Pauline Sierda</h4>
+                                    <p>LIS Officer · South Luzon</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">JA</span>
+                                <div class="org-person-copy">
+                                    <h4>Jesril Arile</h4>
+                                    <p>LIS Officer · Visayas</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">BD</span>
+                                <div class="org-person-copy">
+                                    <h4>Berna Joy Delamide</h4>
+                                    <p>LIS Officer · Mindanao</p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="org-branch" aria-labelledby="org-tvi">
+                        <div class="org-branch-heading">
+                            <div>
+                                <h3 id="org-tvi">TVI regional supervisors</h3>
+                                <p>Technical-vocational instruction across the islands.</p>
+                            </div>
+                            <span class="org-count">3 people</span>
+                        </div>
+                        <div class="org-grid">
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">GR</span>
+                                <div class="org-person-copy">
+                                    <h4>Ginalyn Ramboyong</h4>
+                                    <p>TVI Supervisor · Luzon</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">KV</span>
+                                <div class="org-person-copy">
+                                    <h4>Kervin Valiao</h4>
+                                    <p>TVI Supervisor · Visayas</p>
+                                </div>
+                            </article>
+                            <article class="org-person">
+                                <span class="org-avatar" aria-hidden="true">JG</span>
+                                <div class="org-person-copy">
+                                    <h4>Jethro Gani</h4>
+                                    <p>TVI Supervisor · Mindanao</p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
                 </div>
             </div>
         </div>
